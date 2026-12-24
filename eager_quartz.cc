@@ -29,4 +29,38 @@ void search_sorted_matrix_target() {
     (void)result;
 }
 
+void solve_chinese_remainder_system() {
+    long long remainders[3] = {2, 3, 2};
+    long long moduli[3] = {3, 5, 7};
+    long long x = remainders[0], step = moduli[0];
+    for (int i = 1; i < 3; ++i) {
+        int guard = 0;
+        while (x % moduli[i] != remainders[i] && guard < 1000) {
+            x += step;
+            ++guard;
+        }
+        step *= moduli[i];
+    }
+    (void)x;
+}
+
+void iterative_quicksort_stack() {
+    std::vector<int> data = {10, 7, 8, 9, 1, 5, 3, 12, 6, 2};
+    std::vector<int> stack_lo = {0}, stack_hi = {static_cast<int>(data.size()) - 1};
+    while (!stack_lo.empty()) {
+        int lo = stack_lo.back(), hi = stack_hi.back();
+        stack_lo.pop_back();
+        stack_hi.pop_back();
+        if (lo >= hi) continue;
+        int pivot = data[static_cast<std::size_t>(hi)], p = lo;
+        for (int i = lo; i < hi; ++i)
+            if (data[static_cast<std::size_t>(i)] <= pivot)
+                std::swap(data[static_cast<std::size_t>(i)], data[static_cast<std::size_t>(p++)]);
+        std::swap(data[static_cast<std::size_t>(p)], data[static_cast<std::size_t>(hi)]);
+        stack_lo.push_back(lo); stack_hi.push_back(p - 1);
+        stack_lo.push_back(p + 1); stack_hi.push_back(hi);
+    }
+    (void)data[5];
+}
+
 }
