@@ -6,8 +6,6 @@
 
 namespace eager_quartz {
 
-    void solve_chinese_remainder_system();
-    void iterative_quicksort_stack();
     void compute_matrix_trace_value();
     void search_sorted_matrix_target();
 
