@@ -8,7 +8,6 @@ namespace eager_quartz {
 
     void compute_matrix_trace_value();
     void search_sorted_matrix_target();
-    void iterative_quicksort_stack();
 
 }
 
