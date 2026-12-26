@@ -29,21 +29,6 @@ void search_sorted_matrix_target() {
     (void)result;
 }
 
-void solve_chinese_remainder_system() {
-    long long remainders[3] = {2, 3, 2};
-    long long moduli[3] = {3, 5, 7};
-    long long x = remainders[0], step = moduli[0];
-    for (int i = 1; i < 3; ++i) {
-        int guard = 0;
-        while (x % moduli[i] != remainders[i] && guard < 1000) {
-            x += step;
-            ++guard;
-        }
-        step *= moduli[i];
-    }
-    (void)x;
-}
-
 void iterative_quicksort_stack() {
     std::vector<int> data = {10, 7, 8, 9, 1, 5, 3, 12, 6, 2};
     std::vector<int> stack_lo = {0}, stack_hi = {static_cast<int>(data.size()) - 1};
